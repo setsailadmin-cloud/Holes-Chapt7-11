@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holes - Chapters 7-11 Study Guide</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #faf6f0;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #d4a574, #c88a4f);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header h2 {
+            margin: 10px 0 0 0;
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .category {
+            margin-bottom: 35px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #8b7355, #a0826d);
+            color: white;
+            padding: 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .category-header:hover {
+            background: linear-gradient(135deg, #a0826d, #8b7355);
+        }
+
+        .toggle-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .category.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .category-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .category.active .category-content {
+            max-height: 5000px;
+        }
+
+        .question-item {
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question {
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .question:hover {
+            background-color: #fff8f0;
+            border-left-color: #d4a574;
+        }
+
+        .question.active {
+            background-color: #fef5e7;
+            border-left-color: #c88a4f;
+        }
+
+        .question-text {
+            font-size: 1.05em;
+            color: #5d4e37;
+            font-weight: 500;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: #d4a574;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-weight: normal;
+        }
+
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background-color: #fff8f0;
+            border-top: 1px solid #f0e5d8;
+        }
+
+        .answer.show {
+            max-height: 800px;
+            padding: 20px;
+        }
+
+        .answer-content {
+            font-style: italic;
+            color: #5d4e37;
+            line-height: 1.7;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #8fbc8f;
+        }
+
+        .click-hint {
+            text-align: center;
+            color: #8b7355;
+            font-size: 0.9em;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .literary-concept {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 35px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 3px solid #d4a574;
+        }
+
+        .literary-concept h2 {
+            color: #8b7355;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .literary-concept h3 {
+            color: #a0826d;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .concept-intro {
+            background: #fef5e7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c88a4f;
+        }
+
+        .example-box {
+            background: #fff8f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #8fbc8f;
+        }
+
+        .example-box strong {
+            color: #8b7355;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+            
+            .header {
+                background: #d4a574 !important;
+                position: relative !important;
+            }
+            
+            .category {
+                page-break-inside: avoid;
+            }
+            
+            .answer {
+                display: block !important;
+                max-height: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .category-header {
+                font-size: 1.2em;
+                padding: 15px;
+            }
+            
+            .question {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏜️ Holes</h1>
+        <h2>Chapters 7-11 Study Guide</h2>
+    </div>
+
+    <div class="click-hint">
+        📚 Click on any question to reveal the answer
+    </div>
+
+    <div class="category active">
+        <div class="category-header" onclick="toggleCategory(this)">
+            <span>📖 Reading Comprehension</span>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-content">
+        
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">What must the boys accomplish in order to earn a day off from digging holes?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    If a boy finds something interesting in the hole, he must show the object to either Mr. Pendanski or Mr. Sir, who will then show it to the Warden. If the Warden likes the object, then the boy will get a day off from digging.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Elya Yelnats go to see Madame Zeroni?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Elya is in love with fourteen-year-old Myra Menke. Both Elya and Igor Barkov, a fifty-seven-year-old pig farmer, ask Myra's father for her hand in marriage. Igor offers to give Myra's father a fat pig in exchange for his daughter. Elya offers "a heart full of love," but Myra's father wants the pig. Elya goes to Madame Zeroni for advice on how to win Myra's hand.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Briefly describe Madame Zeroni. Why does she think Elya is better off without Myra? What life does she suggest for him instead of marriage?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Madame Zeroni is an old Egyptian woman with dark skin and a wide mouth. She is missing her left foot. Her eyes seem to look right through Elya. Madame Zeroni thinks that Myra is silly, selfish, and foolish. She also thinks that Elya is too young to get married. She suggests that he should travel to America, like her son did.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Eventually Madame Zeroni agrees to help Elya win Myra. What instructions does she give him? What reward does she ask for herself?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Every day, Elya is to carry a tiny piglet up the mountain and let it drink from the stream. As the piglet drinks, Elya is to sing a special song to it. On the day of Myra's fifteenth birthday, Elya is to carry the pig up the mountain one more time and then take it directly to Myra's father. It will be fatter than any of Igor's pigs. After he gives the pig to Myra's father, Elya must carry Madame Zeroni up the mountain so she can drink from the stream while he sings the song to her.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Describe the punishment Elya will face if he fails to carry Madame Zeroni up the mountain.</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    If he fails, he and all of his descendants will be "doomed for all eternity."
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Elya's wife change the words to the pig lullaby?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    She sings it every night to their son, Stanley. In Latvian, the song rhymes, so she changes the song to rhyme in English, too.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">List three important facts a boy from Camp Green Lake should know about the yellow-spotted lizards.</span>
+                <span class="chapter-badge">Chapter 8</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    1) The lizards like to live in holes. 2) Up to twenty lizards may live in one hole. 3) If a person is close enough to a lizard to see the yellow spots, that person is "probably dead."
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Who does Stanley nearly have to fight?</span>
+                <span class="chapter-badge">Chapter 9</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    He almost fights the Lump.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why do you think the boys give Stanley the nickname Caveman?</span>
+                <span class="chapter-badge">Chapter 9</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Stanley is a large boy, and he worked hard, even refusing Mr. Pendanski's offer to drive him back to camp at the end of the day.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Stanley refer to the fish fossil he finds in his hole as a "miracle"?</span>
+                <span class="chapter-badge">Chapter 10</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Stanley thinks it will take a miracle for him to be able to dig the second hole because he is sore and tired from his first day of digging. When Stanley finds the fossil, he thinks it might be his miracle because he will get a day off from digging if the Warden likes it.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Stanley hide the fossil until after all of the other boys have filled their canteens with water?</span>
+                <span class="chapter-badge">Chapter 10</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Stanley is worried that one of the other boys will take the fossil from him.
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <div class="category-header" onclick="toggleCategory(this)">
+            <span>🧠 Character Development & Relationships</span>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-content">
+        
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">In what way is X-Ray's shovel special? What does the fact that X-Ray has a special shovel reveal to the reader about X-Ray's relationships with the other boys?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    X-Ray is the leader. He gets the shorter shovel because the boys measure the hole with the shovel. A shorter shovel means a smaller hole and less work for X-Ray. The other boys are willing to let X-Ray have this special shovel, showing that they have great respect for him as their leader.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Myra tells Elya and Igor that she will marry whoever guesses the number she is thinking of between one and ten. Igor guesses ten. Why does Elya refuse to guess a number?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Myra is given the opportunity to decide which man she wants to marry. Instead of immediately picking Elya, she asks both suitors to pick a number between one and ten. Elya realizes that Myra has no affection or love for him and that she is a silly, empty-headed girl.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Elya feel terrible when he realizes he has forgotten to carry Madame Zeroni up the mountain?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Elya does not believe in curses, but he does feel terrible because he liked Madame Zeroni and because he knows she wanted to drink from the stream before she died.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Elya search for Madame Zeroni's son in America?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    He wants to make amends for breaking his promise to Madame Zeroni. Elya is unsure what he will do if he finds her son, but he continues to look anyway.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Stanley think Zigzag is the "weirdest dude" he has ever seen?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Zigzag never talks to anyone. He has a long, skinny neck and a big round head, with frizzy blond hair. When Zigzag walks, his head seems to bob up and down as if it were on a spring.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">How does Stanley feel after he finishes his first hole? Why does he refuse to ride back to camp with Mr. Pendanski?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Stanley is exhausted after digging the hole, but he is also proud of himself. Answers will vary. Example: Mr. Pendanski tries to congratulate Stanley for finishing his first hole and offers him a ride back to camp as a reward for his efforts. Although he is proud of himself, Stanley knows that digging holes in a dry lake for a punishment is nothing to celebrate, so he refuses Mr. Pendanski's offer of a ride and walks back to camp like the other boys.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Stanley lie to his mother in the letter? Describe Zero's reaction to Stanley's letter. Why might Zero ask Stanley about Clyde Livingston's sneakers?</span>
+                <span class="chapter-badge">Chapter 9</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Stanley lies to his mother so she will not worry about him. Zero looks at the letter with great intensity and anger. Answers will vary. Example: Zero knows something about the theft of the sneakers. Stanley did not steal the sneakers, so someone else must have committed the crime. It is possible that Zero knows the identity of the thief.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why does Stanley agree to give X-Ray anything else he might find in his hole? What is the significance of X-Ray's nickname?</span>
+                <span class="chapter-badge">Chapter 11</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    X-Ray is the leader of the group. Stanley understands that if he is going to survive at Camp Green Lake, it is more important for him to have X-Ray's friendship than it is to have a day off. The nickname X-Ray is pig Latin for Rex. X-Ray has bad vision, so his nickname has nothing to do with his vision.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">In what way does Derrick Dunne help Stanley dig his second hole?</span>
+                <span class="chapter-badge">Chapter 11</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Stanley imagines over and over again what it would be like to watch a boy from the camp beat up Derrick Dunne, the bully from back home. Each time he imagines the beating, he pictures a different boy pounding Derrick. Thinking about Derrick's pain helps to occupy Stanley's mind, so that he does not dwell on his own suffering as he digs.
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <div class="category-header" onclick="toggleCategory(this)">
+            <span>✨ Literary Analysis</span>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-content">
+        
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Find an example of a hyperbole in this chapter.</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Stanley manages to dig a shovel full of dirt. He then thinks to himself, "Only ten million more to go."
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Find an example of digression in this chapter.</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    In this chapter, the focus of the story switches from Stanley's trials at the camp to a recounting of the story of how his great-great-grandfather acquired the family curse.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Zero's hole is a perfect circle. He does not remove one clod of dirt more than is necessary to complete the job. What does the quality of this hole suggest to the reader about Zero's personality?</span>
+                <span class="chapter-badge">Chapter 7</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Zero is not empty-headed, as Mr. Pendanski suggests earlier in the story. It requires intelligence and planning to dig a perfectly round hole. Zero is angry about being forced to dig the holes. As an act of stubborn defiance, Zero refuses to do any more work than is absolutely necessary.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Why might the author have included this short chapter about lizards?</span>
+                <span class="chapter-badge">Chapter 8</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Answers will vary. Example: The chapter possibly serves as foreshadowing. After reading this chapter, the reader suspects that Stanley will be in danger in the future because of the lizards. Additionally, we learn that the lizards eat "the shells of sunflower seeds," which may hint at a connection between the lizards and Mr. Sir.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">Find an example of a pun in this chapter.</span>
+                <span class="chapter-badge">Chapter 9</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Many people refer to a recreation room as a "rec room." The recreation room at the camp has a sign on the door saying, "WRECK ROOM." The room is literally a wreck. The television, pinball machine, and furniture in the room are all broken.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">In what sense is it ironic that the boys wreck the WRECK ROOM?</span>
+                <span class="chapter-badge">Chapter 9</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    The WRECK ROOM is the only place at the camp where the boys can enjoy themselves, yet they have destroyed the room.
+                </div>
+            </div>
+        </div>
+
+        <div class="question-item">
+            <div class="question" onclick="toggleAnswer(this)">
+                <span class="question-text">What future event(s) might the incident with the fish fossil and Stanley's conversation with X-Ray foreshadow?</span>
+                <span class="chapter-badge">Chapter 11</span>
+            </div>
+            <div class="answer">
+                <div class="answer-content">
+                    Answers will vary. Example: Stanley will discover something in one of his holes that the Warden finds interesting, but X-Ray will receive credit for the discovery.
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="literary-concept">
+        <h2>📖 Literary Concept: Foreshadowing</h2>
+        
+        <div class="concept-intro">
+            <strong>Definition:</strong> Foreshadowing is when an author gives you hints about what will happen later in the story. It's like leaving clues for readers to find! These hints make the story more exciting because you get to guess what might happen next. When something big happens later, you can look back and say, "Oh! That was the clue!"
+        </div>
+
+        <h3>How Foreshadowing Works in <em>Holes</em>:</h3>
+        
+        <div class="example-box">
+            <strong>Example 1: The Yellow-Spotted Lizards (Chapter 8)</strong>
+            <p style="margin-top: 10px; color: #5d4e37;">
+                Chapter 8 is very short and tells us all about yellow-spotted lizards. We learn that they're deadly dangerous, they live in holes, and up to twenty can live in one hole together. But here's the thing—Stanley hasn't even seen a lizard yet! So why did the author write this whole chapter about them? This is foreshadowing! The author is warning us that these lizards will be important later. Now, every time Stanley digs a hole, we worry that he might find lizards. The author is building suspense—making us nervous about what might happen.
+            </p>
+        </div>
+
+        <div class="example-box">
+            <strong>Example 2: The Family Curse (Chapter 7)</strong>
+            <p style="margin-top: 10px; color: #5d4e37;">
+                When we learn about Elya Yelnats and his promise to Madame Zeroni, we find out he broke that promise. Madame Zeroni said if he didn't carry her up the mountain, he would be "doomed for all eternity." This curse has been passed down through the family for generations. This is important foreshadowing because it tells us Stanley's bad luck isn't just random—there's a reason for it! It also hints that to fix Stanley's problems, he might need to fix what his great-great-grandfather did wrong. The lullaby that keeps appearing in the story also shows us that the past and present are connected.
+            </p>
+        </div>
+
+        <div class="example-box">
+            <strong>Example 3: Zero's Reaction to the Letter (Chapter 9)</strong>
+            <p style="margin-top: 10px; color: #5d4e37;">
+                When Zero sees Stanley's letter to his mom, he looks at it with "great intensity and anger." Then he asks Stanley about Clyde Livingston's sneakers—the same sneakers Stanley was accused of stealing! This is strange behavior. Why would Zero care so much about those sneakers? This is foreshadowing that Zero knows something important about how Stanley ended up at Camp Green Lake. We know Stanley didn't steal the sneakers, so someone else did. The author is dropping a hint that Zero might have the answer to this mystery.
+            </p>
+        </div>
+
+        <div class="example-box">
+            <strong>Example 4: The Fish Fossil (Chapter 10-11)</strong>
+            <p style="margin-top: 10px; color: #5d4e37;">
+                Stanley finds a fish fossil in his hole. A fish fossil in a dry desert? That's proof that Camp Green Lake used to be a real lake with water and fish! But Stanley doesn't get to keep his discovery for himself. He agrees to give X-Ray anything he finds in the future. This is foreshadowing two things: First, the lake's history will be important to the story. Second, Stanley will probably find something really valuable, but X-Ray will take credit for it. This makes us curious—what else is buried at Camp Green Lake? And what will happen when something important is found?
+            </p>
+        </div>
+
+        <h3>Why Louis Sachar Uses Foreshadowing:</h3>
+        <p style="color: #5d4e37; margin-top: 10px;">
+            <em>Holes</em> has three different stories happening: Stanley's time at camp right now, Elya's story from the past, and (later) Kate Barlow's story from even further back. That's a lot to keep track of! Foreshadowing helps us understand that all three stories will connect somehow. It makes reading more fun because we become detectives—looking for clues and trying to figure out what will happen next. When we guess correctly, we feel smart! Foreshadowing also builds excitement. We know something big is coming, but we don't know exactly what. The hints about the curse suggest that Stanley might be able to break it and change his family's luck forever.
+        </p>
+
+        <div class="example-box" style="margin-top: 20px; border-left-color: #d4a574;">
+            <strong>🔍 Be a Detective! Foreshadowing Hunt:</strong>
+            <p style="margin-top: 10px; color: #5d4e37;">
+                As you keep reading <em>Holes</em>, be on the lookout for more foreshadowing clues! Keep a list of hints you find about:
+            </p>
+            <ul style="color: #5d4e37; margin-left: 20px;">
+                <li>What is the Warden really searching for at Camp Green Lake?</li>
+                <li>How will Stanley and Zero's friendship grow?</li>
+                <li>How will the past stories connect to Stanley's present?</li>
+                <li>Can the Yelnats family curse be broken? How?</li>
+            </ul>
+            <p style="color: #5d4e37; margin-top: 10px;">
+                When these events happen later in the book, look back at your list. Did you catch the clues the author left for you? That's foreshadowing at work!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleCategory(header) {
+            const category = header.parentElement;
+            category.classList.toggle('active');
+        }
+
+        function toggleAnswer(questionElement) {
+            const answer = questionElement.nextElementSibling;
+            const isCurrentlyOpen = answer.classList.contains('show');
+            
+            // Simply toggle the clicked answer without closing others
+            if (isCurrentlyOpen) {
+                answer.classList.remove('show');
+                questionElement.classList.remove('active');
+            } else {
+                answer.classList.add('show');
+                questionElement.classList.add('active');
+            }
+        }
+
+        // Add smooth scrolling effect
+        document.querySelectorAll('.question').forEach(question => {
+            question.addEventListener('click', function() {
+                setTimeout(() => {
+                    this.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'nearest' 
+                    });
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
